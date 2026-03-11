@@ -1,0 +1,81 @@
+=pod
+
+=encoding utf-8
+
+=head1 NAME
+
+Algorithm::Kademlia::DiscoveryV5::Header - Discovery v5.1 Protocol Header
+
+=head1 SYNOPSIS
+
+    use Algorithm::Kademlia::DiscoveryV5::Header;
+
+    my $header = Algorithm::Kademlia::DiscoveryV5::Header->new(
+        flag     => 0,
+        nonce    => $nonce,
+        authdata => $src_id
+    );
+
+    my $bin = $header->encode();
+    my $decoded = Algorithm::Kademlia::DiscoveryV5::Header->decode($bin);
+
+=head1 DESCRIPTION
+
+This class represents the unmasked header of a Discovery v5.1 packet. It consists of a fixed-size static header and a
+variable-size authentication data section.
+
+=head1 METHODS
+
+=head2 encode()
+
+Returns the binary representation of the full header (static header + authdata).
+
+=head2 decode( $data )
+
+Decodes a binary string into a C<Algorithm::Kademlia::DiscoveryV5::Header> object.
+
+Returns C<undef> if the protocol ID is invalid or the data is too short.
+
+=head1 ACCESSORS
+
+=head2 protocol_id
+
+Returns the protocol identifier string (always "discv5").
+
+=head2 version
+
+Returns the protocol version (always 1).
+
+=head2 flag
+
+Returns the packet type flag:
+
+=over
+
+=item * 0 - Ordinary Message
+
+=item * 1 - WHOAREYOU
+
+=item * 2 - Handshake Message
+
+=back
+
+=head2 nonce
+
+Returns the 12-byte message nonce (not present for WHOAREYOU packets).
+
+=head2 authdata
+
+Returns the variable-length authentication data.
+
+=head1 AUTHOR
+
+Sanko Robinson <sanko@cpan.org>
+
+=head1 COPYRIGHT
+
+Copyright (C) 2026 by Sanko Robinson.
+
+This library is free software; you can redistribute it and/or modify it under the terms of the Artistic License 2.0.
+
+=cut

@@ -1,0 +1,88 @@
+=pod
+
+=encoding utf-8
+
+=head1 NAME
+
+Algorithm::Kademlia::DiscoveryV5::Handshake - Discovery v5.1 session establishment
+
+=head1 SYNOPSIS
+
+    my $hs = Algorithm::Kademlia::DiscoveryV5::Handshake->new(
+        local_id  => $local_id,
+        remote_id => $remote_id,
+        priv_key  => $priv_key
+    );
+
+    # Initiator side (responding to a WHOAREYOU challenge)
+    my $res = $hs->create_response($id_nonce, $remote_nonce, $remote_enr, $local_enr_bin);
+    my $session   = $res->{session};
+    my $auth_data = $res->{auth_data};
+
+    # Responder side (processing an AuthPacket)
+    my $res = $hs->establish_session($auth_data, $id_nonce, $remote_nonce);
+    my $session = $res->{session};
+    my $enr     = $res->{enr};
+
+=head1 DESCRIPTION
+
+Manages the Discovery v5.1 handshake process. It handles static-ephemeral Diffie-Hellman key exchange, identity
+verification via signatures, and session key derivation.
+
+=head1 METHODS
+
+=head2 create_response( $id_nonce, $remote_nonce, $remote_enr, $local_enr_bin )
+
+Used by the initiator of a communication to respond to a C<WHOAREYOU> challenge.
+
+Takes the C<$id_nonce> from the challenge, the C<$remote_nonce> (from the previous request), the remote node's ENR, and
+the local node's encoded ENR.
+
+Returns a hash reference containing:
+
+=over 4
+
+=item C<session>
+
+An established C<Algorithm::Kademlia::DiscoveryV5::Session> object.
+
+=item C<auth_data>
+
+The binary C<AuthData> to be included in the handshake packet header.
+
+=back
+
+=head2 establish_session( $auth_data, $id_nonce, $remote_nonce )
+
+Used by the responder (the node that sent the C<WHOAREYOU> challenge) to process the initiator's response.
+
+Takes the raw binary C<AuthData> from the header, the original C<$id_nonce> it sent, and its own C<$remote_nonce> used
+in the challenge.
+
+Verifies the initiator's signature and ENR. On success, returns a hash reference containing:
+
+=over 4
+
+=item C<session>
+
+An established C<Algorithm::Kademlia::DiscoveryV5::Session> object.
+
+=item C<enr>
+
+The initiator's C<Net::Libp2p::Protocol::ENR> object.
+
+=back
+
+Dies on verification failure.
+
+=head1 AUTHOR
+
+Sanko Robinson <sanko@cpan.org>
+
+=head1 COPYRIGHT
+
+Copyright (C) 2008-2026 by Sanko Robinson.
+
+This library is free software; you can redistribute it and/or modify it under the terms of the Artistic License 2.0.
+
+=cut

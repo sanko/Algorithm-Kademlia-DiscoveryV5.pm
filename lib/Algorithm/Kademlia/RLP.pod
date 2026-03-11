@@ -1,0 +1,42 @@
+=pod
+
+=encoding utf-8
+
+=head1 NAME
+
+Algorithm::Kademlia::RLP - Recursive Length Prefix (RLP) serialization
+
+=head1 SYNOPSIS
+
+    use Algorithm::Kademlia::RLP qw[rlp_encode rlp_decode];
+
+    my $encoded = rlp_encode(['foo', 'bar', 123]);
+    my $decoded = rlp_decode($encoded);
+
+=head1 DESCRIPTION
+
+This module implements the Recursive Length Prefix (RLP) serialization format as used in the RLPx and Ethereum
+ecosystems.
+
+=head1 FUNCTIONS
+
+=head2 C<rlp_encode( $data )>
+
+Encodes scalars (byte strings or integers), Math::BigInt objects, or ARRAY references into RLP format.
+
+=head2 C<rlp_decode( $bin, \$consumed )>
+
+Decodes RLP binary data into its original Perl structure. Optional C<$consumed> reference provides the number of bytes
+read.
+
+=head1 AUTHOR
+
+Sanko Robinson E<lt>sanko@cpan.orgE<gt>
+
+=head1 COPYRIGHT
+
+Copyright (C) 2026 by Sanko Robinson.
+
+This library is free software; you can redistribute it and/or modify it under the terms of the Artistic License 2.0.
+
+=cut

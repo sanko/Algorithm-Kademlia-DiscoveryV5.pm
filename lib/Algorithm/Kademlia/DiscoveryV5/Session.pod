@@ -1,0 +1,66 @@
+=pod
+
+=encoding utf-8
+
+=head1 NAME
+
+Algorithm::Kademlia::DiscoveryV5::Session - Discovery v5.1 secure session
+
+=head1 SYNOPSIS
+
+    my $session = Algorithm::Kademlia::DiscoveryV5::Session->new(
+        read_key  => $rk,
+        write_key => $wk,
+        remote_id => $id
+    );
+
+    # $iv is the 12-byte nonce from the header
+    # $ad is the message-ad (masking-iv || header)
+    my $ciphertext_with_tag = $session->encrypt($plaintext, $iv, $ad);
+    my $plaintext = $session->decrypt($ciphertext_with_tag, $iv, $ad);
+
+=head1 DESCRIPTION
+
+Represents an established secure session between two nodes. It uses AES-128-GCM (Galois/Counter Mode) for authenticated
+encryption and decryption of RPC messages.
+
+=head1 METHODS
+
+=head2 encrypt( $data, $iv, $ad )
+
+Encrypts the C<$data> using the session's C<write_key>.
+
+Takes a 12-byte C<$iv> (the message nonce) and the Additional Authenticated Data C<$ad>.
+
+Returns the ciphertext with the 16-byte GCM authentication tag appended to it.
+
+=head2 decrypt( $ciphertext_with_tag, $iv, $ad )
+
+Decrypts the C<$ciphertext_with_tag> (which must include the 16-byte GCM tag at the end) using the session's
+C<read_key>.
+
+Takes a 12-byte C<$iv> (the message nonce) and the Additional Authenticated Data C<$ad>.
+
+Returns the decrypted plaintext on success, or C<undef> if decryption or authentication fails.
+
+=head2 update_last_seen()
+
+Updates the internal C<last_seen> timestamp to the current time.
+
+=head1 ACCESSORS
+
+=head2 remote_id
+
+Returns the binary node ID of the remote peer.
+
+=head1 AUTHOR
+
+Sanko Robinson <sanko@cpan.org>
+
+=head1 COPYRIGHT
+
+Copyright (C) 2026 by Sanko Robinson.
+
+This library is free software; you can redistribute it and/or modify it under the terms of the Artistic License 2.0.
+
+=cut

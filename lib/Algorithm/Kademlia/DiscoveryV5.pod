@@ -1,0 +1,58 @@
+=pod
+
+=encoding utf-8
+
+=head1 NAME
+
+Algorithm::Kademlia::DiscoveryV5 - Discovery v5.1 protocol implementation
+
+=head1 SYNOPSIS
+
+    use Algorithm::Kademlia::DiscoveryV5;
+    use Net::Libp2p::Protocol::ENR;
+
+    my $enr = Net::Libp2p::Protocol::ENR->new(...);
+    my $priv_key = ...; # Crypt::PK::ECC object
+    my $io = ...; # IO handling object
+
+    my $discv5 = Algorithm::Kademlia::DiscoveryV5->new(
+        enr      => $enr,
+        priv_key => $priv_key,
+        io       => $io
+    );
+
+    # Send a PING to another node
+    $discv5->ping($target_enr);
+
+=head1 DESCRIPTION
+
+This module implements the Ethereum Node Discovery Protocol v5.1 (discv5). It handles ENR-based node discovery, secure
+session establishment via handshake (v5.1 format), and RPC message dispatching.
+
+It utilizes AES-128-CTR for header masking and AES-128-GCM for message encryption, aligning with the latest DevP2P
+specifications.
+
+=head1 METHODS
+
+=head2 ping( $target_enr )
+
+Sends a PING message to the specified ENR.
+
+If no secure session exists with the target node, it sends a random packet to trigger a C<WHOAREYOU> challenge and
+initiates a handshake.
+
+=head2 handle_packet( $from, $data )
+
+Processes an incoming UDP packet. This is normally called by the C<io> object's callback.
+
+=head1 AUTHOR
+
+Sanko Robinson <sanko@cpan.org>
+
+=head1 COPYRIGHT
+
+Copyright (C) 2008-2026 by Sanko Robinson.
+
+This library is free software; you can redistribute it and/or modify it under the terms of the Artistic License 2.0.
+
+=cut

@@ -1,0 +1,71 @@
+=pod
+
+=encoding utf-8
+
+=head1 NAME
+
+Algorithm::Kademlia::DiscoveryV5::Message - Discovery v5.1 RPC Message
+
+=head1 SYNOPSIS
+
+    use Algorithm::Kademlia::DiscoveryV5::Message;
+
+    my $bin = Algorithm::Kademlia::DiscoveryV5::Message->encode(
+        Algorithm::Kademlia::DiscoveryV5::Message::PING,
+        $data
+    );
+
+    my ($type, $body) = Algorithm::Kademlia::DiscoveryV5::Message->decode($bin);
+
+=head1 DESCRIPTION
+
+This class handles the RLP encoding and decoding of Discovery v5.1 RPC messages. Each message consists of a 1-byte type
+followed by RLP-encoded message data.
+
+=head1 METHODS
+
+=head2 encode( $type, $data )
+
+Encodes an RPC message.
+
+Takes a message type constant and the data (usually an array ref or scalar) to be RLP-encoded.
+
+Returns the binary message body.
+
+=head2 decode( $data )
+
+Decodes a binary message body.
+
+Returns a list containing the message type and the decoded RLP data.
+
+=head1 CONSTANTS
+
+The following message type constants are available:
+
+=over 4
+
+=item * C<PING> (1)
+
+=item * C<PONG> (2)
+
+=item * C<FINDNODE> (3)
+
+=item * C<NODES> (4)
+
+=item * C<TALKREQ> (5)
+
+=item * C<TALKRESP> (6)
+
+=item * C<REGSOP> (7)
+
+=item * C<REGCONF> (8)
+
+=item * C<TICKET> (9)
+
+=back
+
+=head1 AUTHOR
+
+Sanko Robinson <sanko@cpan.org>
+
+=cut

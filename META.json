@@ -1,0 +1,122 @@
+{
+   "abstract" : "Discovery v5.1 protocol implementation",
+   "author" : [
+      "Sanko Robinson <sanko@cpan.org>"
+   ],
+   "description" : "Ethereum Node Discovery Protocol v5.1 (discv5) implementation, including RLP serialization, session management, and handshake logic.",
+   "dynamic_config" : 0,
+   "generated_by" : "App::mii v1.0.0",
+   "keywords" : [
+      "dht",
+      "kademlia",
+      "discv5",
+      "ethereum",
+      "p2p"
+   ],
+   "license" : [
+      "artistic_2"
+   ],
+   "meta-spec" : {
+      "url" : "https://metacpan.org/pod/CPAN::Meta::Spec",
+      "version" : 2
+   },
+   "name" : "Algorithm-Kademlia-DiscoveryV5",
+   "no_index" : {
+      "directory" : [
+         "t",
+         "xt",
+         "eg"
+      ]
+   },
+   "prereqs" : {
+      "build" : {
+         "requires" : {
+            "Module::Build::Tiny" : "0"
+         }
+      },
+      "configure" : {
+         "requires" : {
+            "Module::Build::Tiny" : "0.034",
+            "perl" : "v5.40.0"
+         }
+      },
+      "runtime" : {
+         "requires" : {
+            "Algorithm::Kademlia" : "v1.0.1",
+            "Crypt::AuthEnc::GCM" : "0",
+            "Crypt::Mac::HMAC" : "0",
+            "Crypt::Mode::CTR" : "0",
+            "Crypt::PK::ECC" : "0",
+            "Digest::SHA" : "0",
+            "Math::BigInt" : "0",
+            "Net::Libp2p::Protocol::ENR" : "0",
+            "Scalar::Util" : "0",
+            "perl" : "v5.40.0"
+         }
+      },
+      "test" : {
+         "requires" : {
+            "Test2::V0" : "0"
+         }
+      }
+   },
+   "provides" : {
+      "Algorithm::Kademlia::DiscoveryV5" : {
+         "file" : "lib/Algorithm/Kademlia/DiscoveryV5.pm",
+         "version" : "v1.1.0"
+      },
+      "Algorithm::Kademlia::DiscoveryV5::Crypto" : {
+         "file" : "lib/Algorithm/Kademlia/DiscoveryV5/Crypto.pm",
+         "version" : "v1.1.0"
+      },
+      "Algorithm::Kademlia::DiscoveryV5::Handshake" : {
+         "file" : "lib/Algorithm/Kademlia/DiscoveryV5/Handshake.pm",
+         "version" : "v1.1.0"
+      },
+      "Algorithm::Kademlia::DiscoveryV5::Header" : {
+         "file" : "lib/Algorithm/Kademlia/DiscoveryV5/Header.pm",
+         "version" : "v1.1.0"
+      },
+      "Algorithm::Kademlia::DiscoveryV5::Message" : {
+         "file" : "lib/Algorithm/Kademlia/DiscoveryV5/Message.pm",
+         "version" : "v1.1.0"
+      },
+      "Algorithm::Kademlia::DiscoveryV5::Packet" : {
+         "file" : "lib/Algorithm/Kademlia/DiscoveryV5/Packet.pm",
+         "version" : "v1.1.0"
+      },
+      "Algorithm::Kademlia::DiscoveryV5::Session" : {
+         "file" : "lib/Algorithm/Kademlia/DiscoveryV5/Session.pm",
+         "version" : "v1.1.0"
+      },
+      "Algorithm::Kademlia::RLP" : {
+         "file" : "lib/Algorithm/Kademlia/RLP.pm",
+         "version" : "v1.1.0"
+      }
+   },
+   "release_status" : "stable",
+   "resources" : {
+      "bugtracker" : {
+         "web" : "https://github.com/sanko/Algorithm-Kademlia-DiscoveryV5.pm/issues"
+      },
+      "homepage" : "https://github.com/sanko/Algorithm-Kademlia-DiscoveryV5.pm",
+      "license" : [
+         "http://www.perlfoundation.org/artistic_license_2_0"
+      ],
+      "repository" : {
+         "type" : "git",
+         "url" : "git://github.com/sanko/Algorithm-Kademlia-DiscoveryV5.pm.git",
+         "web" : "https://github.com/sanko/Algorithm-Kademlia-DiscoveryV5.pm"
+      }
+   },
+   "version" : "v1.1.0",
+   "x_custom_builder" : "0",
+   "x_ignore" : [
+      ".tidyallrc",
+      ".gitignore",
+      ".clang-format",
+      ".github/**"
+   ],
+   "x_serialization_backend" : "JSON::PP version 4.16",
+   "x_static_install" : 0
+}

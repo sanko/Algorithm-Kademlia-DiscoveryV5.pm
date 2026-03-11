@@ -1,0 +1,72 @@
+=pod
+
+=encoding utf-8
+
+=head1 NAME
+
+Algorithm::Kademlia::DiscoveryV5::Packet - Discovery v5.1 UDP Packet
+
+=head1 SYNOPSIS
+
+    use Algorithm::Kademlia::DiscoveryV5::Packet;
+
+    my $packet = Algorithm::Kademlia::DiscoveryV5::Packet->new(
+        masking_iv => $iv,
+        header     => $header_obj,
+        message    => $encrypted_message
+    );
+
+    my $bin = $packet->encode($dest_id, $crypto);
+    my $decoded = Algorithm::Kademlia::DiscoveryV5::Packet->decode($bin, $local_id, $crypto);
+
+=head1 DESCRIPTION
+
+This class represents a full Discovery v5.1 UDP packet. It handles the top-level packet structure: C<masking-iv ||
+masked-header || message>.
+
+=head1 METHODS
+
+=head2 encode( $dest_id, $crypto )
+
+Encodes the packet for transmission.
+
+Takes the 32-byte destination node ID and an C<Algorithm::Kademlia::DiscoveryV5::Crypto> instance.
+
+Masks the header using the destination ID and the packet's C<masking_iv>.
+
+Returns the full binary packet.
+
+=head2 decode( $class, $data, $local_id, $crypto )
+
+Decodes a raw UDP datagram.
+
+Takes the binary packet data, the local node's 32-byte ID, and a crypto instance.
+
+Unmasks the header and parses it. Returns a C<Algorithm::Kademlia::DiscoveryV5::Packet> object on success, or C<undef>
+if unmasking or parsing fails.
+
+=head1 ACCESSORS
+
+=head2 masking_iv
+
+Returns the 16-byte random IV used for header masking.
+
+=head2 header
+
+Returns the C<Algorithm::Kademlia::DiscoveryV5::Header> object.
+
+=head2 message
+
+Returns the raw encrypted message body (which may be empty).
+
+=head1 AUTHOR
+
+Sanko Robinson <sanko@cpan.org>
+
+=head1 COPYRIGHT
+
+Copyright (C) 2026 by Sanko Robinson.
+
+This library is free software; you can redistribute it and/or modify it under the terms of the Artistic License 2.0.
+
+=cut

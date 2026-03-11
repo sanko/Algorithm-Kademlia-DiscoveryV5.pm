@@ -1,0 +1,59 @@
+=pod
+
+=encoding utf-8
+
+=head1 NAME
+
+Algorithm::Kademlia::DiscoveryV5::Crypto - Cryptographic utilities for Discv5 v5.1
+
+=head1 SYNOPSIS
+
+    my $crypto = Algorithm::Kademlia::DiscoveryV5::Crypto->new();
+    
+    my $masked = $crypto->mask($dest_id, $masking_iv, $header_bin);
+    my $header_bin = $crypto->unmask($local_id, $masking_iv, $masked_header);
+
+    my ($rk, $wk) = $crypto->derive_keys($shared_secret, $id1, $id2, $challenge);
+
+=head1 DESCRIPTION
+
+Provides low-level cryptographic primitives for Discovery v5.1, including header masking/unmasking and the Key
+Derivation Function (KDF).
+
+=head1 METHODS
+
+=head2 mask( $dest_id, $iv, $header )
+
+Masks (encrypts) the protocol header using AES-128-CTR.
+
+Takes the 32-byte destination node ID, a 16-byte random IV, and the plaintext header data.
+
+Returns the masked header.
+
+=head2 unmask( $node_id, $iv, $masked_header )
+
+Unmasks (decrypts) a protocol header using AES-128-CTR.
+
+Takes the 32-byte node ID (of the recipient), the 16-byte IV from the packet, and the masked header data.
+
+Returns the plaintext header.
+
+=head2 derive_keys( $shared_secret, $id1, $id2, $challenge_data )
+
+Implements the Discv5 Key Derivation Function (KDF).
+
+Takes a C<$shared_secret> (from Diffie-Hellman), the two node IDs involved, and the C<$challenge_data> (id-nonce).
+
+Returns a list containing two 16-byte keys: C<($read_key, $write_key)>.
+
+=head1 AUTHOR
+
+Sanko Robinson <sanko@cpan.org>
+
+=head1 COPYRIGHT
+
+Copyright (C) 2008-2026 by Sanko Robinson.
+
+This library is free software; you can redistribute it and/or modify it under the terms of the Artistic License 2.0.
+
+=cut
